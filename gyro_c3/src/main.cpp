@@ -17,7 +17,7 @@ BNO080 myIMU;
 
 //AsyncUDP  udp;//声明UDP对象
 WiFiUDP Udp;
-const char* wifi_SSID="Redmi_8B3F";  //存储AP的名称信息
+const char* wifi_SSID="HUAWEI-DFP";  //存储AP的名称信息
 const char* wifi_Password="asdfghjkl";  //存储AP的密码信息
 
 uint16_t udp_port=1122;  //存储需要监听的端口号
@@ -109,7 +109,7 @@ void taskUDPsend( void * parameter );
 void onPacketCallBack(AsyncUDPPacket packet);
 
 Servo M1;
-
+Servo M2;
 void setup()
 {
   // Serial1.begin(115200);
@@ -166,9 +166,13 @@ void setup()
   // }
   // udp.onPacket(onPacketCallBack); //注册收到数据包事件
 
-  // M1.setPeriodHertz(50);
-  // M1.attach(3, 0, 1000, 2000);
- // M1.writeMicroseconds(1000);
+  M1.setPeriodHertz(50);
+  M1.attach(7, 0, 1000, 2000);
+  M1.writeMicroseconds(1000);
+
+  M2.setPeriodHertz(50);
+  M2.attach(10, 1, 1000, 2000);
+  M2.writeMicroseconds(1000);
 
   //xTaskCreatePinnedToCore(taskUDPread, "taskUDPread", 4096, NULL, 1, NULL,1);
  xTaskCreatePinnedToCore(taskUDPsend, "taskUDPsend", 4096, NULL, 1, NULL,0);
@@ -305,8 +309,10 @@ void loop()
     //Serial.println();
   }
 #endif
-
-   delay(5);
+  // M2.writeMicroseconds(1000);
+  // delay(500);
+  // M2.writeMicroseconds(1500);
+  delay(500);
 }
 
 
