@@ -13,6 +13,15 @@
 #include "esp_timer.h"
 
 #include <stdio.h>
+
+#define SDA_PIN 0
+#define SCL_PIN 1
+#define FAN_PIN 6
+#define LASER_PIN 5
+#define EN_PIN 4
+#define SERVO_R_PIN 7
+#define SERVO_L_PIN 10
+
 BNO080 myIMU;
 
 //AsyncUDP  udp;//声明UDP对象
@@ -119,15 +128,17 @@ void setup()
   Serial.println();
   // Serial1.println("BNO080 Read Example");
 
-  pinMode(4,OUTPUT);
-  pinMode(5,OUTPUT);
-  pinMode(6,OUTPUT);
+  pinMode(EN_PIN,OUTPUT);
+  pinMode(LASER_PIN,OUTPUT);
+  // pinMode(FAN_PIN,OUTPUT);
 
-  digitalWrite(4,HIGH);
-  digitalWrite(5,LOW);
-  digitalWrite(6,LOW);
+  digitalWrite(EN_PIN,HIGH);
+  digitalWrite(LASER_PIN,LOW);
+  // digitalWrite(FAN_PIN,HIGH);
 
-  Wire.begin(0, 1, 400000);//16,15
+
+
+  Wire.begin(SDA_PIN, SCL_PIN, 400000);//16,15
 
   myIMU.begin();
 
@@ -167,12 +178,16 @@ void setup()
   // udp.onPacket(onPacketCallBack); //注册收到数据包事件
 
   M1.setPeriodHertz(50);
-  M1.attach(7, 0, 1000, 2000);
-  M1.writeMicroseconds(1000);
+  M1.attach(SERVO_L_PIN, 0, 1000, 2000);
+  M1.writeMicroseconds(1500);
 
   M2.setPeriodHertz(50);
-  M2.attach(10, 1, 1000, 2000);
-  M2.writeMicroseconds(1000);
+  M2.attach(SERVO_R_PIN, 1, 1000, 2000);
+  M2.writeMicroseconds(1500);
+
+  ledcSetup(2, 200, 10);
+  ledcAttachPin(FAN_PIN, 2);
+  ledcWrite(2, 800);
 
   //xTaskCreatePinnedToCore(taskUDPread, "taskUDPread", 4096, NULL, 1, NULL,1);
  xTaskCreatePinnedToCore(taskUDPsend, "taskUDPsend", 4096, NULL, 1, NULL,0);
@@ -309,10 +324,12 @@ void loop()
     //Serial.println();
   }
 #endif
-  // M2.writeMicroseconds(1000);
-  // delay(500);
-  // M2.writeMicroseconds(1500);
-  delay(500);
+  // M1.writeMicroseconds(1300);
+  // M2.writeMicroseconds(1300);
+  // delay(1000);
+  // M1.writeMicroseconds(1700);
+  // M2.writeMicroseconds(1700);
+  delay(1000);
 }
 
 
