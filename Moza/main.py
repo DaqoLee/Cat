@@ -11,7 +11,7 @@ import struct
 import sys
 
 class MozaR3SimpleReader:
-    def __init__(self, udp_ip="127.0.0.1", udp_port=8888):
+    def __init__(self, udp_ip="192.168.28.82", udp_port=1122):
         """初始化程序"""
         pygame.init()
         pygame.joystick.init()
@@ -28,8 +28,8 @@ class MozaR3SimpleReader:
         # 轴映射 (常见默认值，适用于大多数MOZA设备)
         self.axis_mapping = {
             'steering': 0,    # 方向盘轴
-            'throttle': 5,    # 油门轴
-            'brake': 2,       # 刹车轴
+            'throttle': 2,    # 油门轴
+            'brake': 5,       # 刹车轴
         }
 
         # 数据统计
@@ -322,8 +322,8 @@ class MozaR3SimpleReader:
 def main():
     """主函数"""
     # UDP配置 - 在这里修改目标地址
-    UDP_IP = "127.0.0.1"    # 目标IP地址
-    UDP_PORT = 8888         # 目标端口号
+    UDP_IP = "192.168.28.14"    # 目标IP地址
+    UDP_PORT = 1122         # 目标端口号
 
     # 创建并运行读取器
     reader = MozaR3SimpleReader(udp_ip=UDP_IP, udp_port=UDP_PORT)
